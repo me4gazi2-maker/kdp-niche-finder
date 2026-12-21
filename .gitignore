@@ -1,0 +1,25 @@
+# Python / Backend
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+backend/data/
+*.db
+*.sqlite3
+
+# Flutter / Android / iOS
+mobile/build/
+mobile/.dart_tool/
+mobile/.flutter-plugins*
+mobile/.packages
+mobile/.pub-cache/
+mobile/.pub/
+mobile/android/.gradle/
+mobile/android/local.properties
+mobile/ios/Pods/
+
+# Artifacts / OS
+.DS_Store
+*.log
+*.apk
