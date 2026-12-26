@@ -3,7 +3,11 @@ name: Build Android APK
 on:
   push:
     branches: [ main ]
+    tags: [ 'v*' ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -28,3 +32,18 @@ jobs:
         with:
           name: kdp-niche-finder-release-apk
           path: mobile/build/app/outputs/flutter-apk/app-release.apk
+      - name: Publish APK to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          APK="mobile/build/app/outputs/flutter-apk/app-release.apk"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK" --clobber
+          else
+            gh release create "$TAG" "$APK" \
+              --title "KDP Niche Finder $TAG" \
+              --notes "Automated release APK built with GitHub Actions."
+          fi
